@@ -1,0 +1,139 @@
+// Registry ER diagram. Columns inside each entity: column name, type, keys.
+// Render with: dot -Tsvg docs/schema.dot -o docs/schema.svg
+digraph RegistrySchema {
+  graph [rankdir=TB, bgcolor="white", pad=0.38, nodesep=0.55, ranksep=1.0, splines=polyline, outputorder=edgesfirst, fontname="Arial", fontsize=12];
+  node [shape=plain, fontname="Arial", fontsize=12];
+  edge [dir=none, color="#71837a", fontcolor="#40594c", fontname="Arial", fontsize=11, penwidth=1.2, labeldistance=2.0, labelangle=25];
+  Programme [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>Programme</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">code</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">UK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">feeAmount</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">numeric</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+    </TABLE>
+  >];
+  Student [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>Student</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">studentId</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">UK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">fullName</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">email</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">UK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">dateOfBirth</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">date</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+    </TABLE>
+  >];
+  Enrolment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>Enrolment</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">studentId</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">programmeId</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">academicYear</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">term</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">integer</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">status</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">EnrolmentStatus</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">enrolledAt</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">timestamptz</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+    </TABLE>
+  >];
+  FeeCharge [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>FeeCharge</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">enrolmentId</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">FK, UK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">amount</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">numeric</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">dueDate</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">date</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+    </TABLE>
+  >];
+  Payment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>Payment</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">enrolmentId</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">amount</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">numeric</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">paidAt</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">timestamptz</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">reference</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+    </TABLE>
+  >];
+  PaymentRequest [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>PaymentRequest</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">enrolmentId</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">amount</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">numeric</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">paidAt</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">timestamptz</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">reference</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">method</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">PaymentMethod</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">note</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">status</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">PaymentRequestStatus</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">reviewNote</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">reviewedAt</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">timestamptz</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">paymentId</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">FK, UK</TD></TR>
+    </TABLE>
+  >];
+  Assessment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>Assessment</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">title</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">module</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">deadline</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">timestamptz</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">programmeId</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">FK</TD></TR>
+    </TABLE>
+  >];
+  Submission [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>Submission</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">assessmentId</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">studentId</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">filePath</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">originalName</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">mimeType</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">submittedAt</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">timestamptz</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">isLate</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">boolean</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+    </TABLE>
+  >];
+  Grade [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>Grade</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">assessmentId</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">studentId</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">score</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">integer</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">classification</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">Classification</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white"></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">published</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">boolean</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+    </TABLE>
+  >];
+  AppConfig [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#bfcfc6" BGCOLOR="white">
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#1d664e"><FONT COLOR="white" POINT-SIZE="15"><B>AppConfig</B></FONT></TD></TR>
+      <TR><TD WIDTH="125" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Name</B></TD><TD WIDTH="155" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Type</B></TD><TD WIDTH="62" ALIGN="LEFT" BGCOLOR="#eef3ef"><B>Keys</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">key</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="white">PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f8faf9">value</TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"><FONT COLOR="#566861">text</FONT></TD><TD ALIGN="LEFT" BGCOLOR="#f8faf9"></TD></TR>
+    </TABLE>
+  >];
+  { rank=same; Programme; Student; AppConfig; }
+  { rank=same; Enrolment; Assessment; }
+  { rank=same; FeeCharge; Payment; Submission; }
+  { rank=same; PaymentRequest; Grade; }
+  Student -> Enrolment [label="has", taillabel="1", headlabel="0..*"];
+  Programme -> Enrolment [label="offers", taillabel="1", headlabel="0..*"];
+  Enrolment -> FeeCharge [label="incurs", taillabel="1", headlabel="0..1"];
+  Enrolment -> Payment [label="receives", taillabel="1", headlabel="0..*"];
+  Enrolment -> PaymentRequest [label="receives", taillabel="1", headlabel="0..*"];
+  Payment -> PaymentRequest [label="fulfils", taillabel="0..1", headlabel="0..1"];
+  Programme -> Assessment [label="scopes", taillabel="0..1", headlabel="0..*"];
+  Student -> Submission [label="uploads", taillabel="1", headlabel="0..*"];
+  Assessment -> Submission [label="collects", taillabel="1", headlabel="0..*"];
+  Student -> Grade [label="receives", taillabel="1", headlabel="0..*"];
+  Assessment -> Grade [label="awards", taillabel="1", headlabel="0..*"];
+}

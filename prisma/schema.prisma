@@ -1,0 +1,198 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EnrolmentStatus {
+  ENROLLED
+  DEFERRED
+  WITHDRAWN
+  COMPLETED
+}
+
+enum Classification {
+  FAIL
+  PASS
+  MERIT
+  DISTINCTION
+}
+
+enum PaymentRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  MOBILE_MONEY
+  CASH
+  CARD
+  OTHER
+}
+
+model Programme {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  feeAmount Decimal  @db.Decimal(12, 2)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  enrolments  Enrolment[]
+  assessments Assessment[]
+}
+
+model Student {
+  id          String   @id @default(cuid())
+  studentId   String   @unique
+  fullName    String
+  email       String   @unique
+  dateOfBirth DateTime @db.Date
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  enrolments  Enrolment[]
+  submissions Submission[]
+  grades      Grade[]
+
+  @@index([fullName])
+}
+
+model Enrolment {
+  id           String          @id @default(cuid())
+  studentId    String
+  programmeId  String
+  academicYear String
+  // Zero is a full-year enrolment. Terms 1, 2, 3 and beyond are supported.
+  term         Int             @default(0)
+  status       EnrolmentStatus @default(ENROLLED)
+  enrolledAt   DateTime        @default(now()) @db.Timestamptz(3)
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @default(now()) @updatedAt @db.Timestamptz(3)
+
+  student   Student    @relation(fields: [studentId], references: [id])
+  programme Programme  @relation(fields: [programmeId], references: [id])
+  feeCharge FeeCharge?
+  payments  Payment[]
+  paymentRequests PaymentRequest[]
+
+  @@unique([studentId, academicYear, term, programmeId])
+  @@index([programmeId])
+  @@index([academicYear, term])
+  @@index([status])
+}
+
+model FeeCharge {
+  id          String   @id @default(cuid())
+  enrolmentId String   @unique
+  amount      Decimal  @db.Decimal(12, 2)
+  dueDate     DateTime @db.Date
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  enrolment Enrolment @relation(fields: [enrolmentId], references: [id])
+
+  @@index([dueDate])
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  enrolmentId String
+  amount      Decimal  @db.Decimal(12, 2)
+  paidAt      DateTime @default(now()) @db.Timestamptz(3)
+  reference   String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  enrolment Enrolment @relation(fields: [enrolmentId], references: [id])
+  request   PaymentRequest?
+
+  @@index([enrolmentId])
+}
+
+model PaymentRequest {
+  id          String               @id @default(cuid())
+  enrolmentId String
+  amount      Decimal              @db.Decimal(12, 2)
+  paidAt      DateTime             @db.Timestamptz(3)
+  reference   String
+  method      PaymentMethod
+  note        String?
+  status      PaymentRequestStatus @default(PENDING)
+  reviewNote  String?
+  reviewedAt  DateTime?            @db.Timestamptz(3)
+  paymentId   String?              @unique
+  createdAt   DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime             @default(now()) @updatedAt @db.Timestamptz(3)
+
+  enrolment Enrolment @relation(fields: [enrolmentId], references: [id], onDelete: Restrict)
+  payment   Payment?  @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  @@index([enrolmentId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Assessment {
+  id          String   @id @default(cuid())
+  title       String
+  module      String
+  deadline    DateTime @db.Timestamptz(3)
+  programmeId String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  programme   Programme?   @relation(fields: [programmeId], references: [id])
+  submissions Submission[]
+  grades      Grade[]
+
+  @@index([programmeId])
+  @@index([deadline])
+}
+
+model Submission {
+  id           String   @id @default(cuid())
+  assessmentId String
+  studentId    String
+  filePath     String
+  originalName String
+  mimeType     String
+  submittedAt  DateTime @db.Timestamptz(3)
+  isLate       Boolean  @default(false)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id])
+  student    Student    @relation(fields: [studentId], references: [id])
+
+  @@unique([assessmentId, studentId])
+  @@index([studentId])
+}
+
+model Grade {
+  id             String         @id @default(cuid())
+  assessmentId   String
+  studentId      String
+  score          Int
+  classification Classification
+  published      Boolean        @default(false)
+  createdAt      DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime       @default(now()) @updatedAt @db.Timestamptz(3)
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id])
+  student    Student    @relation(fields: [studentId], references: [id])
+
+  @@unique([assessmentId, studentId])
+  @@index([studentId, published])
+}
+
+model AppConfig {
+  key       String   @id
+  value     String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+}

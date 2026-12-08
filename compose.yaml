@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: registry_terms
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD: registry_dev
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - registry-terms-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U registry -d registry_terms"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+volumes:
+  registry-terms-data:
